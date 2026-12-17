@@ -4,15 +4,22 @@ import { useRoomChange } from '../lib/queries';
 import type { Room } from '../types';
 import { Button, Dialog, Field } from './ui';
 
-export function RoomDialog({ room, onClose }: { room?: Room; onClose: () => void }) {
+interface Props {
+  room?: Room;
+  onClose: () => void;
+  /** Called with a newly added room, so the caller can go on to its schedule. */
+  onAdded: (room: Room) => void;
+}
+
+export function RoomDialog({ room, onClose, onAdded }: Props) {
   const [name, setName] = useState(room?.name ?? '');
   const [floor, setFloor] = useState(String(room?.floor ?? 1));
   const [checklist, setChecklist] = useState(room?.checklist.join('\n') ?? 'Surfaces wiped\nFloor cleaned\nBins emptied');
   const [active, setActive] = useState(room?.is_active ?? true);
 
   const save = useRoomChange(
-    (body: object) => (room ? api.patch(`/rooms/${room.id}`, body) : api.post('/rooms', body)),
-    room ? 'Room saved' : 'Room added. Its QR code is ready to print.',
+    (body: object) => (room ? api.patch<Room>(`/rooms/${room.id}`, body) : api.post<Room>('/rooms', body)),
+    room ? 'Room saved' : 'Room added. Now choose who cleans it and when.',
   );
 
   function submit(event: FormEvent) {
@@ -20,7 +27,7 @@ export function RoomDialog({ room, onClose }: { room?: Room; onClose: () => void
     const items = checklist.split('\n').map((line) => line.trim()).filter(Boolean);
     save.mutate(
       { name, floor: Number(floor), checklist: items, ...(room && { is_active: active }) },
-      { onSuccess: onClose },
+      { onSuccess: (saved) => (room ? onClose() : onAdded(saved)) },
     );
   }
 

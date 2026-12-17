@@ -9,6 +9,14 @@ whole system: a phone app for cleaning staff, the API, and a dashboard for admin
 | [`/backend`](backend) | REST API, database migrations, seed data | Fastify 5, Zod, Supabase, TypeScript |
 | [`/dashboard`](dashboard) | Admin dashboard | React, Vite, Tailwind CSS 4, TypeScript |
 
+## Live
+
+- Dashboard: https://order-king-task.vercel.app
+- API: https://cleaning-plan-api.vercel.app ([docs](https://cleaning-plan-api.vercel.app/docs))
+- Mobile app: `npm run phone`, then scan the code with Expo Go
+
+After a change, `npm run deploy:api` and `npm run deploy:dashboard` publish it.
+
 ## Videos
 
 - Walkthrough (4 to 5 minutes): _add link_

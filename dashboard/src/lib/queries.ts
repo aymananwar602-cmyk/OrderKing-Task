@@ -38,7 +38,7 @@ export const useChainCheck = () =>
   useQuery({ queryKey: ['chain'], queryFn: () => api.get<ChainCheck>('/audit/verify') });
 
 /** A change to rooms or schedules, with a toast for either outcome. */
-export function useRoomChange<Input>(run: (input: Input) => Promise<unknown>, success: string) {
+export function useRoomChange<Input, Output>(run: (input: Input) => Promise<Output>, success: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: run,

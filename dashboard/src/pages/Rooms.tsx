@@ -66,7 +66,9 @@ export function Rooms() {
         ))
       )}
 
-      {dialog?.kind === 'room' && <RoomDialog room={dialog.room} onClose={close} />}
+      {dialog?.kind === 'room' && (
+        <RoomDialog room={dialog.room} onClose={close} onAdded={(room) => setDialog({ kind: 'schedule', room })} />
+      )}
       {dialog?.kind === 'regenerate' && <RegenerateDialog room={dialog.room} onClose={close} />}
       {dialog?.kind === 'schedule' && <ScheduleDialog room={dialog.room} schedule={dialog.schedule} onClose={close} />}
     </>
@@ -114,7 +116,9 @@ function RoomCard({ room, open }: { room: Room; open: (dialog: OpenDialog) => vo
             </li>
           ))}
         </ul>
-        {room.schedules.length === 0 && <p className="mt-2 text-sm text-muted">No schedule, so nobody is asked to clean this room.</p>}
+        {room.is_active && !room.schedules.some((schedule) => schedule.is_active) && (
+          <p className="mt-2 text-sm font-medium text-warn">No active schedule, so staff do not see this room.</p>
+        )}
         <div className="mt-auto pt-2">
           <Button variant="quiet" icon={CalendarPlus} className="-ml-3 px-3 text-accent" onClick={() => open({ kind: 'schedule', room })}>Add schedule</Button>
         </div>

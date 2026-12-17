@@ -23,6 +23,9 @@ interface TodayState {
   refresh(): Promise<void>;
 }
 
+/** New rooms and schedules show up within this time while the app is open. */
+const REFRESH_MS = 30_000;
+
 const TodayContext = createContext<TodayState | null>(null);
 
 /** Today's rooms, shared by the list and the scan flow, and kept on the phone for offline use. */
@@ -73,7 +76,10 @@ export function TodayProvider({ children }: { children: ReactNode }) {
   useEffect(() => void load(), [load, version, online]);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 30_000); // due turns into overdue by itself
+    const timer = setInterval(() => {
+      setNow(Date.now()); // due turns into overdue by itself
+      if (online && AppState.currentState === 'active') void load();
+    }, REFRESH_MS);
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') void load();
     });
@@ -81,7 +87,7 @@ export function TodayProvider({ children }: { children: ReactNode }) {
       clearInterval(timer);
       subscription.remove();
     };
-  }, [load]);
+  }, [load, online]);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);

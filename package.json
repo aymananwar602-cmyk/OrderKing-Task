@@ -5,6 +5,9 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "predev": "npm run setup",
-    "dev": "node scripts/dev.mjs"
+    "dev": "node scripts/dev.mjs",
+    "phone": "node scripts/phone.mjs",
+    "deploy:api": "npx --yes vercel deploy --prod --yes --cwd backend",
+    "deploy:dashboard": "npx --yes vercel deploy --prod --yes --cwd dashboard"
   }
 }

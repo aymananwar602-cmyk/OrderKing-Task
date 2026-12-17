@@ -86,11 +86,10 @@ Supabase URL configuration.
 cd mobile
 npx eas-cli login
 npx eas-cli init
-npx eas-cli env:create --environment preview --name EXPO_PUBLIC_API_URL --value <API address> --visibility plaintext
 npx eas-cli build --profile preview --platform android
 ```
 
-The result is an APK that installs directly on a phone.
+Put the API address into `mobile/eas.json` first. The result is an APK that installs directly on a phone.
 
 ## Develop against the hosted project
 
