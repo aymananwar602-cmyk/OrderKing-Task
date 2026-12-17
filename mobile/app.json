@@ -50,6 +50,8 @@
       ],
       ["expo-notifications", { "color": "#C2410C", "defaultChannel": "overdue" }]
     ],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "experiments": { "typedRoutes": true, "reactCompiler": true },
+    "owner": "ayman26",
+    "extra": { "eas": { "projectId": "f4656155-a9e6-49f8-b69e-edee3248b05a" } }
   }
 }
