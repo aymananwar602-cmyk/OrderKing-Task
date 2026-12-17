@@ -4,7 +4,7 @@
     "development": { "developmentClient": true, "distribution": "internal" },
     "preview": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
+      "android": { "buildType": "apk", "withoutCredentials": true },
       "env": { "EXPO_PUBLIC_API_URL": "https://cleaning-plan-api.vercel.app" }
     },
     "production": {
