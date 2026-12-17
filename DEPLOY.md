@@ -1,6 +1,6 @@
 # Deploy
 
-Supabase Cloud for data and sign-in, Render for the API, Vercel for the dashboard, EAS for the Android app.
+Supabase Cloud for data and sign-in, Vercel (or Render) for the API, Vercel for the dashboard, EAS for the Android app.
 Do the steps in this order, because each one needs an address from the one before.
 
 ## 1. Supabase
@@ -27,7 +27,28 @@ Do the steps in this order, because each one needs an address from the one befor
 
 The hosted database starts empty. `npm run seed` refuses to run against it.
 
-## 2. API on Render
+## 2. API on Vercel
+
+Push this repository to GitHub. In Vercel import it, set the root directory to `backend`, keep the Fastify preset and add:
+
+| Variable | Value |
+| --- | --- |
+| `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `SUPABASE_ANON_KEY` | Publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret key. Only here, never in the dashboard or the app. |
+| `CORS_ORIGINS` | Dashboard address, without a slash at the end |
+| `PASSWORD_RESET_REDIRECT_URL` | `<dashboard address>/reset-password` |
+| `CLIENT_IP_HEADER` | `x-real-ip` |
+
+Open `<API address>/health`. It answers `{"status":"ok"}`.
+
+Two limits: an uploaded photo can be 4.5 MB at most, and the check for overdue rooms only runs while the API is
+handling requests, so phone alerts can be late. The overdue status in the dashboard is always right. The server
+below has neither limit.
+
+### Or on Render
+
+Render asks for a payment card, also for the free plan.
 
 1. Push this repository to GitHub.
 2. In Render choose **New > Blueprint** and pick the repository. `render.yaml` describes the service.
@@ -56,7 +77,7 @@ Import the repository, set the root directory to `dashboard` and add:
 | `VITE_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | `VITE_SUPABASE_ANON_KEY` | Publishable key |
 
-Then put the final dashboard address into Render (`CORS_ORIGINS`, `PASSWORD_RESET_REDIRECT_URL`) and into the
+Then put the final dashboard address into the API settings (`CORS_ORIGINS`, `PASSWORD_RESET_REDIRECT_URL`) and into the
 Supabase URL configuration.
 
 ## 4. Mobile app
