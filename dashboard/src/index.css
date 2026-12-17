@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/onest';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-display: 'Gabarito Variable', 'Onest Variable', sans-serif;
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-solid: var(--solid);
+  --color-accent: var(--accent);
+  --color-brand: #c2410c;
+  --color-gold: #ffb547;
+  --color-done: #f0813a;
+  --color-missed: #8e1b33;
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+:root {
+  color-scheme: light;
+  --ink: #2a1408;
+  --muted: #6b4a38;
+  --line: rgb(74 34 10 / 0.14);
+  --field: rgb(255 255 255 / 0.72);
+  --solid: #fff8f2;
+  --accent: #a93a04;
+  --good: #1f6b3a;
+  --warn: #7a5200;
+  --bad: #96132b;
+  --pane: rgb(255 255 255 / 0.5);
+  --pane-edge: rgb(255 255 255 / 0.85);
+  --pane-shadow: 0 18px 40px -22px rgb(140 58 8 / 0.5);
+  --sky: linear-gradient(168deg, #ffc592 0%, #ffe0c4 42%, #fff4ea 100%);
+  --beam: rgb(255 255 255 / 0.55);
+  --glow: rgb(255 226 140 / 0.8);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #fff1e6;
+  --muted: #d3b29c;
+  --line: rgb(255 210 175 / 0.17);
+  --field: rgb(24 10 3 / 0.5);
+  --solid: #301a0f;
+  --accent: #ffb27a;
+  --good: #8fdca0;
+  --warn: #ffcb6b;
+  --bad: #ff9ba6;
+  --pane: rgb(255 160 95 / 0.11);
+  --pane-edge: rgb(255 205 165 / 0.22);
+  --pane-shadow: 0 22px 50px -24px rgb(0 0 0 / 0.75);
+  --sky: linear-gradient(168deg, #1d0d05 0%, #2e160a 50%, #1a0b04 100%);
+  --beam: rgb(255 130 50 / 0.1);
+  --glow: rgb(255 160 60 / 0.22);
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh font-sans text-[15px] text-ink antialiased;
+    background: var(--sky) fixed;
+  }
+
+  /* Daylight falling through a window: two slanted beams and a warm corner, behind all the glass. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38rem 30rem at 92% 4%, var(--glow), transparent 70%),
+      linear-gradient(
+        118deg,
+        transparent 24%, var(--beam) 24.2%, var(--beam) 37%, transparent 37.2%,
+        transparent 39%, var(--beam) 39.2%, var(--beam) 52%, transparent 52.2%
+      );
+  }
+
+  h1, h2, h3 { @apply font-display font-semibold text-balance; }
+  button, select, [type='date'] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(42 18 5 / 0.45); backdrop-filter: blur(6px); }
+}
+
+@utility glass {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--pane) 100%, white 12%), var(--pane));
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid var(--pane-edge);
+  box-shadow: inset 0 1px 0 var(--pane-edge), var(--pane-shadow);
+}
+
+/* Sign-in backdrop. The tint is the same photo after sunset. */
+@utility auth-photo {
+  background: #d9a578 url('/auth-room.jpg') 30% 50% / cover no-repeat;
+  [data-theme='dark'] & {
+    background-image: linear-gradient(rgb(29 13 5 / 0.62), rgb(29 13 5 / 0.72)), url('/auth-room.jpg');
+  }
+}
+@utility auth-card {
+  background: rgb(255 248 241 / 0.8);
+  [data-theme='dark'] & { background: rgb(44 23 12 / 0.74); }
+}
+
+/* Sign-in fields have no edge. The active one turns solid and shows the cursor. */
+.auth-card .field {
+  border-color: transparent;
+  outline: none;
+  &:focus { background: var(--solid); }
+  &:-webkit-autofill { transition: background-color 100000s; }
+}
+
+@utility field {
+  @apply h-11 w-full rounded-xl border border-line bg-field px-3 text-ink placeholder:text-muted;
+}
+
+/* The one solid surface: polished copper for primary actions. White text stays above 4.6:1. */
+@utility brand-fill {
+  @apply text-white;
+  background: linear-gradient(160deg, #cc4a0a, #ad3904);
+  box-shadow: inset 0 1px 0 rgb(255 225 195 / 0.5), 0 8px 18px -10px rgb(140 50 5 / 0.8);
+  &:is(button, a):hover { background: linear-gradient(160deg, #bb4208, #9b3203); }
+}
+
+/* Window panes of the building view. The glass shows the state of the room. */
+@utility pane {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid rgb(255 255 255 / 0.92);
+  box-shadow: 0 8px 18px -10px rgb(110 45 8 / 0.6);
+  /* mullion */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.92) 0 0) center / 3px 100% no-repeat,
+      linear-gradient(rgb(255 255 255 / 0.92) 0 0) 0 62% / 100% 3px no-repeat;
+  }
+  [data-theme='dark'] & { border-color: #f3d9c4; &::after { opacity: 0.85; } }
+}
+@utility pane-done {
+  background:
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.85) 30.5% 42%, transparent 42.5% 47%, rgb(255 255 255 / 0.6) 47.5% 51%, transparent 51.5%),
+    linear-gradient(170deg, #ee6f17, #ffb067 65%, #ffe2c4);
+  [data-theme='dark'] & {
+    background:
+      linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.6) 30.5% 42%, transparent 42.5% 47%, rgb(255 255 255 / 0.4) 47.5% 51%, transparent 51.5%),
+      linear-gradient(170deg, #ffd27d, #ff9636);
+  }
+}
+@utility pane-due {
+  background:
+    radial-gradient(circle at 22% 30%, rgb(255 255 255 / 0.95) 0 9%, transparent 22%),
+    radial-gradient(circle at 70% 64%, rgb(255 255 255 / 0.9) 0 12%, transparent 30%),
+    radial-gradient(circle at 48% 12%, rgb(255 255 255 / 0.8) 0 8%, transparent 24%),
+    linear-gradient(170deg, #cbb9ab, #e9ddd3);
+  [data-theme='dark'] & { background: linear-gradient(170deg, #4a3427, #6f5546); }
+}
+@utility pane-overdue {
+  background:
+    radial-gradient(circle at 26% 70%, rgb(50 4 16 / 0.4) 0 10%, transparent 26%),
+    radial-gradient(circle at 74% 26%, rgb(50 4 16 / 0.35) 0 12%, transparent 30%),
+    linear-gradient(170deg, #7f1730, #b84a5f);
+}
+@utility pane-idle {
+  background: repeating-linear-gradient(180deg, #f6eee7 0 7px, #dccdc0 7px 9px);
+  [data-theme='dark'] & { background: repeating-linear-gradient(180deg, #3b271b 0 7px, #2b1a10 7px 9px); }
+}
+
+@utility skeleton {
+  @apply rounded-xl;
+  background: linear-gradient(100deg, var(--line) 35%, var(--pane-edge) 50%, var(--line) 65%) 0 0 / 220% 100%;
+  animation: wipe 1.5s linear infinite;
+}
+
+/* The squeegee: how new things arrive. */
+@keyframes wipe { to { background-position: -220% 0; } }
+@keyframes squeegee { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@utility animate-squeegee { animation: squeegee 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  body { background: white !important; color: black; }
+  body::before, [data-sonner-toaster] { display: none !important; }
+  @page { size: A4; margin: 0; }
+}

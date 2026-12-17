@@ -1,0 +1,18 @@
+/* Browser preview only. Phones ignore this file. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* The label colour and the cursor show the active field, so no box around the text. */
+input:focus,
+input:focus-visible {
+  outline: none !important;
+}
+
+/* Keeps the browser from painting its own box over a field it has filled in. */
+input:-webkit-autofill {
+  transition: background-color 100000s;
+}

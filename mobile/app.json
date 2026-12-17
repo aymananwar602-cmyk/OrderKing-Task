@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Cleaning Plan",
+    "slug": "cleaning-plan-manager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "cleanplan",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cleaningplan.manager"
+    },
+    "android": {
+      "package": "com.cleaningplan.manager",
+      "adaptiveIcon": {
+        "backgroundColor": "#C2410C",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      }
+    },
+    "web": { "output": "single", "favicon": "./assets/images/icon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "imageWidth": 140,
+          "backgroundColor": "#FFE0C4",
+          "dark": { "image": "./assets/images/splash.png", "backgroundColor": "#2E160A" }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan the QR code in each room to confirm that you cleaned it.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Add a photo as proof of a cleaning.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      ["expo-notifications", { "color": "#C2410C", "defaultChannel": "overdue" }]
+    ],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}
