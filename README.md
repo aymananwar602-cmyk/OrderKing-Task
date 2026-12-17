@@ -64,7 +64,15 @@ To put it online, follow [DEPLOY.md](DEPLOY.md).
 
 ## Test accounts
 
-These exist only in a local database filled by `npm run seed`. The hosted project holds real data only.
+**Live project.** It holds demo data: 13 rooms on 2 floors with schedules, and a week of scans with one missed
+cleaning (Meeting room Delta, 15 December 2026). The passwords come with the submission, not in this repository.
+
+| Role | Email | Where |
+| --- | --- | --- |
+| Admin | `pexabo9492@daastore.com` | [Dashboard](https://order-king-task.vercel.app) |
+| Cleaning staff | `nivabe7070@keyoils.com` | Mobile app |
+
+**Local database**, filled by `npm run seed`:
 
 | Role | Email | Password | Where |
 | --- | --- | --- | --- |
@@ -73,7 +81,7 @@ These exist only in a local database filled by `npm run seed`. The hosted projec
 
 ## Try the main flow
 
-1. Open **Rooms & schedules** in the dashboard and keep a QR code of one of Mona's rooms on screen.
+1. Open **Rooms & schedules** in the dashboard and keep a QR code of one of the staff member's rooms on screen.
    Pick one whose window is open now, for example the Kitchen between 14:00 and 20:00.
 2. Sign in to the app as staff, then switch the phone to airplane mode.
 3. Scan the code and confirm. The room turns clean with a "Pending sync" badge.
